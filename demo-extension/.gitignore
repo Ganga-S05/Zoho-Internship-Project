@@ -1,0 +1,8 @@
+node_modules/
+out/
+.env
+.env.*
+!.env.example
+.chatbot/
+*.log
+.DS_Store
