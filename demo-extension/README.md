@@ -1,71 +1,74 @@
-# demo-extension README
+# My Chatbot – AI Coding Assistant for VS Code
 
-This is the README for your extension "demo-extension". After writing up a brief description, we recommend including the following sections.
+An AI-powered chatbot extension that brings Gemini-powered assistance and retrieval-augmented generation (RAG) into Visual Studio Code. It includes chat history and document indexing backed by LanceDB.
 
 ## Features
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
-
-For example if there is an image subfolder under your extension project workspace:
-
-\!\[feature X\]\(images/feature-x.png\)
-
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+- **AI chat:** Interact with Google's Gemini model from inside VS Code.
+- **RAG memory:** Store and retrieve relevant indexed content using LanceDB.
+- **Recent chats:** Create, reopen, rename, delete, and refresh chat sessions.
+- **Document indexing:** Index documents for retrieval through the chatbot.
+- **Source management:** View the sources used by the RAG workflow.
+- **Secure API-key storage:** Save your Gemini API key using VS Code Secret Storage.
 
 ## Requirements
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+- Visual Studio Code version 1.80.0 or later.
+- A Google Gemini API key.
+- Node.js and npm are required only when building the extension from source.
 
-## Extension Settings
+## Installation and setup
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+1. Install **My Chatbot** in Visual Studio Code.
+2. Open the Command Palette with `Ctrl+Shift+P`.
+3. Run **Chatbot: Set Gemini API Key** and enter your own Gemini API key.
+4. Open the **My Chatbot** view from the Activity Bar and start a chat.
 
-For example:
+Each user must provide their own Gemini API key. Do not commit API keys or other secrets to source control.
 
-This extension contributes the following settings:
+## Extension settings
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+The extension contributes these settings:
 
-## Known Issues
+| Setting | Default | Description |
+|---|---:|---|
+| `myextension.rag.chunkSize` | `500` | RAG text chunk size. |
+| `myextension.rag.chunkOverlap` | `100` | Overlap between consecutive chunks. |
+| `myextension.rag.topK` | `5` | Number of relevant chunks retrieved. |
+| `myextension.model` | `gemini-2.5-flash` | Gemini model used by the extension. |
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+## Build from source
 
-## Release Notes
+Clone the repository and open the extension folder:
 
-Users appreciate release notes as you update your extension.
+```bash
+git clone https://github.com/Ganga-S05/Zoho-Internship-Project.git
+cd Zoho-Internship-Project/demo-extension
+npm install
+npm run compile
+```
 
-### 1.0.0
+To package the extension as a VSIX file, install the VS Code Extension Manager and run:
 
-Initial release of ...
+```bash
+npm install -g @vscode/vsce
+vsce package
+```
 
-### 1.0.1
+## Source code
 
-Fixed issue #.
+[GitHub repository](https://github.com/Ganga-S05/Zoho-Internship-Project)
 
-### 1.1.0
+## Feedback and issues
 
-Added features X, Y, and Z.
+Please report bugs or feature requests through the repository's GitHub Issues page.
+
+## Release notes
+
+### 0.0.1
+
+- Initial development release of the Gemini-powered VS Code chatbot with LanceDB-based RAG memory and recent chat management.
 
 ---
 
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+Developed by **Ganga S**.
