@@ -1,0 +1,32 @@
+name: Publish VS Code Extension
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        working-directory: demo-extension
+        run: npm ci
+
+      - name: Compile extension
+        working-directory: demo-extension
+        run: npm run compile
+
+      - name: Publish extension
+        working-directory: demo-extension
+        run: npx @vscode/vsce@4.0.2 publish --oidc
