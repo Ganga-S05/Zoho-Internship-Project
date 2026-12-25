@@ -1,5 +1,5 @@
 {
-  "name": "myextension",
+  "name": "ganga-zoho-ai-coding-assistant",
   "displayName": "My Chatbot",
   "publisher": "GangaS05",
   "description": "AI chatbot with LanceDB RAG memory and recent chats",
