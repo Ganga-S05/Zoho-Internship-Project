@@ -29,4 +29,4 @@ jobs:
 
       - name: Publish extension
         working-directory: demo-extension
-        run: npx @vscode/vsce@4.0.2 publish --oidc
+        run: npx --yes @vscode/vsce publish --oidc
