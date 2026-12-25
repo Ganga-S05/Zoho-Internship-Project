@@ -1,153 +1,50 @@
 {
   "name": "myextension",
   "displayName": "My Chatbot",
+  "publisher": "GangaS05",
   "description": "AI chatbot with LanceDB RAG memory and recent chats",
   "version": "0.0.1",
-  "engines": {
-    "vscode": "^1.80.0"
-  },
-  "categories": [
-    "Other"
-  ],
-  "activationEvents": [
-    "onStartupFinished"
-  ],
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
   "main": "./out/extension.js",
   "contributes": {
-    "viewsContainers": {
-      "activitybar": [
-        {
-          "id": "myextension-sidebar",
-          "title": "My Chatbot",
-          "icon": "$(comment-discussion)"
-        }
-      ]
-    },
-    "views": {
-      "myextension-sidebar": [
-        {
-          "id": "myextension.recentChats",
-          "name": "Recent Chats",
-          "icon": "$(comment-discussion)",
-          "contextualTitle": "Recent Chats"
-        }
-      ]
-    },
+    "viewsContainers": { "activitybar": [{ "id": "myextension-sidebar", "title": "My Chatbot", "icon": "$(comment-discussion)" }] },
+    "views": { "myextension-sidebar": [{ "id": "myextension.recentChats", "name": "Recent Chats", "icon": "$(comment-discussion)", "contextualTitle": "Recent Chats" }] },
     "commands": [
-      {
-        "command": "myextension.openPanel",
-        "title": "Open Chatbot",
-        "category": "Chatbot"
-      },
-      {
-        "command": "myextension.openChat",
-        "title": "Open Chat",
-        "category": "Chatbot"
-      },
-      {
-        "command":"myextension.listSources",
-        "title":"List RAG Sources",
-        "category":"Chatbot"
-      },
-      {
-        "command": "myextension.newChat",
-        "title": "New Chat",
-        "category": "Chatbot",
-        "icon": "$(add)"
-      },
-      {
-        "command": "myextension.deleteChat",
-        "title": "Delete Chat",
-        "category": "Chatbot",
-        "icon": "$(trash)"
-      },
-      {
-        "command": "myextension.refreshChats",
-        "title": "Refresh Chats",
-        "category": "Chatbot",
-        "icon": "$(refresh)"
-      },
-      {
-        "command": "myextension.renameChat",
-        "title": "Rename Chat",
-        "category": "Chatbot",
-        "icon": "$(edit)"
-      },
-      {
-        "command": "myextension.indexDocument",
-        "title": "Index Document for RAG",
-        "category": "Chatbot"
-      },
-      {
-        "command": "myextension.clearMemory",
-        "title": "Clear RAG Memory",
-        "category": "Chatbot"
-      },
-      {
-        "command": "myextension.setApiKey",
-        "title": "Set Gemini API Key",
-        "category": "Chatbot"
-      }
+      { "command": "myextension.openPanel", "title": "Open Chatbot", "category": "Chatbot" },
+      { "command": "myextension.openChat", "title": "Open Chat", "category": "Chatbot" },
+      { "command":"myextension.listSources", "title":"List RAG Sources", "category":"Chatbot" },
+      { "command": "myextension.newChat", "title": "New Chat", "category": "Chatbot", "icon": "$(add)" },
+      { "command": "myextension.deleteChat", "title": "Delete Chat", "category": "Chatbot", "icon": "$(trash)" },
+      { "command": "myextension.refreshChats", "title": "Refresh Chat", "category": "Chatbot", "icon": "$(refresh)" },
+      { "command": "myextension.renameChat", "title": "Rename Chat", "category": "Chatbot", "icon": "$(edit)" },
+      { "command": "myextension.indexDocument", "title": "Index Document for RAG", "category": "Chatbot" },
+      { "command": "myextension.clearMemory", "title": "Clear RAG Memory", "category": "Chatbot" },
+      { "command": "myextension.setApiKey", "title": "Set Gemini API Key", "category": "Chatbot" }
     ],
     "menus": {
       "view/title": [
-        {
-          "command": "myextension.newChat",
-          "when": "view == myextension.recentChats",
-          "group": "navigation@1"
-        },
-        {
-          "command": "myextension.refreshChats",
-          "when": "view == myextension.recentChats",
-          "group": "navigation@2"
-        }
+        { "command": "myextension.newChat", "when": "view == myextension.recentChats", "group": "navigation@1" },
+        { "command": "myextension.refreshChats", "when": "view == myextension.recentChats", "group": "navigation@2" }
       ],
       "view/item/context": [
-        {
-          "command": "myextension.renameChat",
-          "when": "view == myextension.recentChats && viewItem == chatSession",
-          "group": "inline@1"
-        },
-        {
-          "command": "myextension.deleteChat",
-          "when": "view == myextension.recentChats && viewItem == chatSession",
-          "group": "inline@2"
-        }
+        { "command": "myextension.renameChat", "when": "view == myextension.recentChats && viewItem == chatSession", "group": "inline@1" },
+        { "command": "myextension.deleteChat", "when": "view == myextension.recentChats && viewItem == chatSession", "group": "inline@2" }
       ],
       "commandPalette": [
-        {
-          "command": "myextension.deleteChat",
-          "when": "false"
-        },
-        {
-          "command": "myextension.renameChat",
-          "when": "false"
-        },
-        {
-          "command": "myextension.openChat",
-          "when": "false"
-        }
+        { "command": "myextension.deleteChat", "when": "false" },
+        { "command": "myextension.renameChat", "when": "false" },
+        { "command": "myextension.openChat", "when": "false" }
       ]
     },
     "configuration": {
       "title": "My Chatbot",
       "properties": {
-        "myextension.rag.chunkSize": {
-          "type": "number",
-          "default": 500
-        },
-        "myextension.rag.chunkOverlap": {
-          "type": "number",
-          "default": 100
-        },
-        "myextension.rag.topK": {
-          "type": "number",
-          "default": 5
-        },
-        "myextension.model": {
-          "type": "string",
-          "default": "gemini-2.5-flash"
-        }
+        "myextension.rag.chunkSize": { "type": "number", "default": 500 },
+        "myextension.rag.chunkOverlap": { "type": "number", "default": 100 },
+        "myextension.rag.topK": { "type": "number", "default": 5 },
+        "myextension.model": { "type": "string", "default": "gemini-2.5-flash" }
       }
     }
   },
